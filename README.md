@@ -9,7 +9,7 @@
 Команды рассчитаны на Python 3.12 или 3.13 в macOS или Linux. Запускайте их из корня проекта в активированном виртуальном окружении.
 
 ```bash
-python -m pip install -r requirements-smoke.txt
+python -m pip install -r requirements.txt
 test -d vendor/BAT || git clone https://github.com/avito-tech/bat-autobidding-benchmark.git vendor/BAT
 git -C vendor/BAT checkout "$(cat configs/bat_revision.txt)"
 mkdir -p data/raw/vcg
