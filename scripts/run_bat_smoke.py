@@ -53,7 +53,7 @@ def load_campaign():
     return row, stats
 
 
-def replay(label, bidder_class, row, stats):
+def replay(label, bidder_class, row, stats, *, on_history=None):
     budget = float(row.auction_budget)
     keys = ["item_id", "campaign_id", "loc_id", "region_id", "microcat_ext",
             "campaign_start", "campaign_end"]
@@ -77,7 +77,9 @@ def replay(label, bidder_class, row, stats):
     if len(history) != hours and campaign.balance >= 1e-5:
         raise ValueError(f"{label}: replay stopped before budget or horizon was reached")
     spent = budget - float(campaign.balance)
-    return dict(method=label, campaign_id=CAMPAIGN_ID, budget=budget,
+    if on_history is not None:
+        on_history(history)
+    return dict(method=label, campaign_id=fields["campaign_id"], budget=budget,
                 spend=spent, spend_share=spent / budget, clicks=float(campaign.clicks),
                 hours_run=len(history), hours_logged=stats.period.nunique(), hours_total=hours)
 
